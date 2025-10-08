@@ -4,7 +4,7 @@ pls read the README..
 
 
 
-compilation of all python codes from lesson 1-4
+compilation of all python codes from lesson 1-4 and challenges
 
 pip packages for MySQL and matplotlib should be present
 
