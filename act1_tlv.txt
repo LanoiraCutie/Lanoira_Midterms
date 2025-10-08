@@ -1,0 +1,61 @@
+import sys
+import time
+
+global money
+money = 0
+
+def mach_print(text, delay):
+    for char in text:
+        sys.stdout.write(char)
+        sys.stdout.flush()
+        time.sleep(delay)
+    print()
+
+username = input("Enter Username: ")
+while True:
+    mach_print("\nWelcome, " + username + ", to SpongeBank. What would you like to do?", 0.03)
+    mach_print(f"""1. Check your Balance
+2. Deposit money
+3. Withdraw money
+4. Exit""", 0.03)
+    time.sleep(0.3)
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        mach_print(f"Your Balance is: {money:.2f}", 0.03)
+        time.sleep(5)
+    elif choice == "2":
+        try:
+            money += float(input("Enter your money: "))
+            if money < 0:
+                mach_print("Please enter a positive number when depositing. Restarting in 3 seconds.", 0.03)
+                time.sleep(3)
+            else:
+                mach_print("Deposit successful!", 0.03)
+                time.sleep(0.4)
+        except ValueError:
+            mach_print("Please enter a number when depositing. Restarting in 5 seconds.", 0.03)
+            time.sleep(5)
+    elif choice == "3":
+        try:
+            withdraw = float(input("Enter your money: "))
+            if withdraw < 0:
+                mach_print("Please enter a positive number when withdrawing. Restarting in 3 seconds.", 0.03)
+                time.sleep(3)
+            else:
+                money -= withdraw
+                if money < 0:
+                    mach_print("You do not have enough balance to withdraw this amount of money. Restarting in 3 seconds.", 0.03)
+                    time.sleep(3)
+                else:
+                    mach_print("Withdraw successful!", 0.03)
+                    time.sleep(0.4)
+        except ValueError:
+            mach_print("Please enter a number when withdrawing. Restarting in 5 seconds.", 0.03)
+            time.sleep(5)
+    elif choice == "4":
+        mach_print("Thank you for choosing SpongeBank services. Turning off.", 0.03)
+        break
+    else:
+        mach_print("Invalid choice, choose between 1 and 4. Restarting in 5 seconds.", 0.03)
+        time.sleep(5)
+    print('\n' * 80)

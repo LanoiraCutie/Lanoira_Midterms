@@ -1,0 +1,85 @@
+import sys
+import time
+
+def mach_print(text, delay, end="\n"):
+    sys.stdout.flush()
+    time.sleep(delay)
+    for char in text:
+        sys.stdout.write(char)
+        sys.stdout.flush()
+        time.sleep(delay)
+    sys.stdout.write(end)
+    sys.stdout.flush()
+
+class Student:
+    def __init__(self, name, grades):
+        self.name = name
+        self.grades = grades
+
+    def average(self):
+        return sum(self.grades) / len(self.grades)
+
+    category = lambda avg: (
+        "A" if avg >= 90 else
+        "B" if avg >= 80 else
+        "C" if avg >= 70 else
+        "D" if avg >= 60 else
+        "F"
+    )
+
+def main():
+    mach_print("Student Grade Manager", 0.03)
+    mach_print("Enter Student Name: ", 0.03, end="")
+    name = input()
+    grades = []
+    while True:
+        try:
+            mach_print("Enter number of subjects: ", 0.03, end="")
+            subjects = int(input())
+        except ValueError:
+            mach_print("Invalid input. Please try again after 2 seconds.", 0.03)
+            time.sleep(2)
+            print('\n' * 80)
+            if name is not None:
+                mach_print(f"Student Name: {name}", 0.03)
+            continue
+        break
+    for subject in range(subjects):
+        while True:
+            try:
+                mach_print(f"Enter Grade for Subject {subject+1}: ", 0.03, end="")
+                grade = float(input())
+                if grade < 0 or grade > 100:
+                    mach_print(f"Grade negative or higher than 100. Please try again after 2 seconds.", 0.03)
+                    time.sleep(2)
+                    print('\n' * 80)
+                    if name is not None:
+                        mach_print(f"Student Name: {name}", 0.03)
+                    if subject > 0:
+                        for x in range(subject):
+                            mach_print(f"Grade for subject {x + 1}: {grades[x]} ", 0.03)
+                    continue
+            except ValueError:
+                mach_print(f"Invalid input. Please try again after 2 seconds.", 0.03)
+                time.sleep(2)
+                print('\n' * 80)
+                if name is not None:
+                    mach_print(f"Student Name: {name}", 0.03)
+                if subject > 0:
+                    for x in range(subject):
+                        mach_print(f"Grade for subject {x+1}: {grades[x]} ", 0.03)
+                continue
+            grades.append(grade)
+            break
+    student = Student(name, grades)
+    average = student.average()
+    category = Student.category(average)
+
+    print('\n' * 80)
+    mach_print(f"""Grade Report for student: {student.name}
+Grades: {student.grades}
+Average Grade: {average:.2f}
+Category: {category}""", 0.03)
+    time.sleep(10)
+
+main()
